@@ -24,6 +24,7 @@ def add_grade():
 
             if 1<=grade<=5:
                 students[name].add_grade(grade)
+                save_to_file()
                 break
             else:
                 print("Оценка должна быть от 1 до 5")
@@ -36,6 +37,13 @@ def show_all():
     else:
         for name, student in students.items():
             print(name, student.average())
+
+def save_to_file():
+    with open("studentsandgrades.txt", "w", encoding="utf-8") as f:
+        for name, student in students.items():
+            grades_text = ",".join([str(g) for g in student.grades])
+            line = name + ":" + grades_text
+            f.write(line + "\n")
 
 while True:
     print("1. Добавить студента")
