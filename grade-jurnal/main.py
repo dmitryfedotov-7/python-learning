@@ -13,6 +13,7 @@ def add_student():
         print("Студент добавлен")
         save_to_file()
 
+
 def add_grade():
     name = input("Введите имя студента: ")
     if name in students:
@@ -23,7 +24,7 @@ def add_grade():
                 print("Требуется ввести число")
                 continue
 
-            if 1<=grade<=5:
+            if 1 <= grade <= 5:
                 students[name].add_grade(grade)
                 save_to_file()
                 break
@@ -32,6 +33,7 @@ def add_grade():
     else:
         print("Такого студента нет")
 
+
 def show_all():
     if len(students) == 0:
         print("Список студентов пуст")
@@ -39,12 +41,14 @@ def show_all():
         for name, student in students.items():
             print(name, student.average())
 
+
 def save_to_file():
     with open("studentsandgradess.txt", "w", encoding="utf-8") as f:
         for name, student in students.items():
             grades_text = ",".join([str(g) for g in student.grades])
             line = name + ":" + grades_text
             f.write(line + "\n")
+
 
 def load_from_file():
     try:
@@ -59,9 +63,9 @@ def load_from_file():
                         student.add_grade(int(part))
                 students[name] = student
 
-
     except FileNotFoundError:
         pass
+
 
 load_from_file()
 while True:
