@@ -1,4 +1,5 @@
 from expense import Expense
+from collections import defaultdict
 
 expenses = []
 
@@ -29,6 +30,18 @@ def show_expense():
             print(expense.name, expense.cost, expense.category)
 
 
+def show_expensesum():
+    categories = defaultdict(list)
+    for expense in expenses:
+        categories[expense.category].append(expense.cost)
+    category_sum = 0
+    for category, costs in categories.items():
+        print(category, sum(costs))
+        total = sum(costs)
+        category_sum += total
+    print("Итого: " + str(category_sum))
+
+
 while True:
     print("1. Добавить расход")
     print("2. Показать все расходы")
@@ -41,7 +54,7 @@ while True:
     elif choice == "2":
         show_expense()
     elif choice == "3":
-        break
+        show_expensesum()
     elif choice == "4":
         break
     else:
