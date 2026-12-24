@@ -20,6 +20,7 @@ def add_expense():
     category = input("Введите категорию расхода:")
     expense = Expense(name, cost, category)
     expenses.append(expense)
+    save_to_file()
 
 
 def show_expense():
@@ -42,6 +43,27 @@ def show_expensesum():
     print("Итого: " + str(category_sum))
 
 
+def save_to_file():
+    with open("expenses.txt", "w", encoding="utf-8") as f:
+        for expense in expenses:
+            line = expense.name + ":" + str(expense.cost) + ":" + expense.category
+            f.write(line + "\n")
+
+
+def load_from_file():
+    try:
+        with open("expenses.txt", "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                name, cost, category = line.split(":")
+                expense = Expense(name, float(cost), category)
+                expenses.append(expense)
+
+    except FileNotFoundError:
+        pass
+
+
+load_from_file()
 while True:
     print("1. Добавить расход")
     print("2. Показать все расходы")
